@@ -144,9 +144,14 @@ h1,h2,h3{ line-height:1.05; margin:0; font-weight:700; }
 /* ---------- nav ---------- */
 .nav{
   position:sticky; top:0; z-index:50;
+  border-bottom:2.5px dashed var(--ink-faint);
+}
+/* Frosted-glass on a pseudo-element so backdrop-filter never acts as a
+   containing block for the fixed-position mobile nav-links panel */
+.nav::before{
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
   backdrop-filter:blur(6px);
   background:oklch(0.972 0.012 78 / 0.78);
-  border-bottom:2.5px dashed var(--ink-faint);
 }
 .nav .wrap{ display:flex; align-items:center; justify-content:space-between; padding-block:14px; }
 .brand{ font-family:'Caveat',cursive; font-weight:700; font-size:1.9rem; text-decoration:none; display:inline-flex; align-items:center; gap:.3ch; }
@@ -375,12 +380,14 @@ section[id]{ scroll-margin-top:84px; padding-block:clamp(54px,8vw,104px); positi
 @media (max-width:680px){
   .nav-links{ position:fixed; inset:0 0 0 38%; flex-direction:column; justify-content:center; align-items:flex-start;
     gap:22px; padding:40px; background:var(--panel); border-left:2.5px solid var(--ink);
-    transform:translateX(105%); transition:transform .35s var(--ease); box-shadow:-8px 0 0 var(--ink-faint); }
+    transform:translateX(105%); transition:transform .35s var(--ease); box-shadow:-8px 0 0 var(--ink-faint);
+    z-index:200; }
   .nav-links.open{ transform:none; }
   .nav-links a{ font-size:1.5rem; }
   .nav-toggle{ display:inline-flex; font-family:'Patrick Hand',cursive; font-size:1.4rem;
     background:var(--panel); border:2.5px solid var(--ink); border-radius:12px 8px 14px 7px;
-    width:46px; height:42px; align-items:center; justify-content:center; cursor:pointer; box-shadow:3px 3px 0 var(--ink); z-index:60; }
+    width:46px; height:42px; align-items:center; justify-content:center; cursor:pointer; box-shadow:3px 3px 0 var(--ink);
+    position:relative; z-index:250; }
   .guide{ left:12px; bottom:12px; }
   .guide svg{ width:72px; }
   .guide .g-bubble{ font-size:.9rem; max-width:12ch; margin-bottom:22px; }
